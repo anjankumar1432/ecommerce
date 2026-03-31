@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyBuy - Contact Us</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Animated background circles */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    body::before {
+      background: #00ffcc;
+      top: -100px;
+      left: -100px;
+    }
+
+    body::after {
+      background: #ff00c8;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00ffcc;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 30px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #00ffcc;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* TITLE */
+    .title {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .title h2 {
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    .title p {
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    /* WRAPPER */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding-bottom: 60px;
+    }
+
+    /* GLASS CARD */
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+    }
+
+    .glass:hover {
+      transform: translateY(-5px);
+    }
+
+    /* FORM */
+    .input-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+    }
+
+    .input-group label {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus+label,
+    .input-group input:not(:placeholder-shown)+label,
+    .input-group textarea:focus+label,
+    .input-group textarea:not(:placeholder-shown)+label {
+      top: -10px;
+      left: 10px;
+      font-size: 12px;
+      background: #203a43;
+      padding: 0 5px;
+      border-radius: 5px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    /* BUTTON */
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #00ffcc, #00b3ff);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 255, 204, 0.5);
+    }
+
+    /* INFO CARDS */
+    .info .card {
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: #00ffcc;
+      margin-bottom: 8px;
+    }
+
+    /* MAP */
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      border-radius: 15px;
+    }
+
+    /* SUCCESS */
+    .success {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background: #00ffcc;
+      color: #000;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      margin-top: 30px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🛍️ ShopEasy</h1>
+    <nav>
+      <a href="Home.html">Home</a>
+      <a href="Home.html#products">Products</a>
+      <a href="History.html">History</a>
+    </nav>
+  </header>
+
+  <div class="title">
+    <h2>Get In Touch</h2>
+    <p>We would love to hear from you</p>
+  </div>
+
+  <!-- Ad Banner -->
+  <div
+    style="width:90%;max-width:1200px;margin:0 auto 32px;background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(236,72,153,.25));border:1px solid rgba(124,58,237,.4);border-radius:16px;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;position:relative;">
+    <span
+      style="position:absolute;top:10px;right:14px;background:rgba(0,0,0,.4);color:rgba(255,255,255,.5);font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;">AD</span>
+    <div>
+      <h4 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;">🎉 First Order? Save 20% OFF!</h4>
+      <p style="font-size:13px;color:rgba(255,255,255,.65);">Shop amazing products on ShopEasy and use this code at
+        checkout.</p>
+    </div>
+    <div
+      style="background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);padding:10px 24px;border-radius:10px;font-size:17px;font-weight:800;color:#a78bfa;letter-spacing:2px;">
+      WELCOME20</div>
+  </div>
+
+  <div class="contact-wrapper">
+
+    <!-- FORM -->
+    <div class="glass">
+      <form id="contactForm">
+
+        <div class="input-group">
+          <input type="text" id="name" placeholder=" " required>
+          <label>Name</label>
+        </div>
+
+        <div class="input-group">
+          <input type="email" id="email" placeholder=" " required>
+          <label>Email</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="subject" placeholder=" " required>
+          <label>Subject</label>
+        </div>
+
+        <div class="input-group">
+          <textarea id="message" placeholder=" " required></textarea>
+          <label>Message</label>
+        </div>
+
+        <button type="submit">Send Message</button>
+        <div class="success" id="successMsg">Message Sent Successfully 🚀</div>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="glass info">
+
+      <div class="card">
+        <h3>📍 Address</h3>
+        <p>EasyBuy Pvt Ltd<br>Guntur, Andhra Pradesh, India</p>
+      </div>
+
+      <div class="card">
+        <h3>📞 Phone</h3>
+        <p>+91 7702496143<br>+91 6300023318</p>
+      </div>
+
+      <div class="card">
+        <h3>📧 Email</h3>
+        <p>support@easybuy.com</p>
+      </div>
+
+      <iframe src="https://maps.google.com/maps?q=guntur&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 EasyBuy | All Rights Reserved
+  </footer>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <script>
+
+    // Navigation handled by direct href links in nav
+
+
+    emailjs.init("ElUNKP8AUcEz1rb0X");
+
+    const form = document.getElementById("contactForm");
+    const success = document.getElementById("successMsg");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        subject: subject.value.trim(),
+        message: message.value.trim()
+      };
+
+      try {
+        await fetch("http://localhost:5000/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        await emailjs.send("service_9153sm5", "template_robs6ks", data);
+
+        success.style.display = "block";
+        form.reset();
+
+        setTimeout(() => success.style.display = "none", 3000);
+
+      } catch (err) {
+        alert("Error sending message");
+        console.error(err);
+      }
+    });
+  </script>
+
+  <script src="chatbot.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - ShopEasy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg2: #12121a;
+            --bg3: #1a1a28;
+            --card: #16161f;
+            --border: rgba(255, 255, 255, 0.07);
+            --accent: #7c3aed;
+            --accent2: #a855f7;
+            --pink: #ec4899;
+            --green: #10b981;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --radius: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* TOP STRIP */
+        .top-strip {
+            background: linear-gradient(90deg, #7c3aed, #ec4899);
+            text-align: center;
+            padding: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(10, 10, 15, .95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 9px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent2);
+            color: var(--accent2);
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            border: none;
+            padding: 9px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all .3s;
+            text-decoration: none;
+        }
+
+        .cart-btn:hover {
+            box-shadow: 0 6px 18px rgba(124, 58, 237, .5);
+        }
+
+        /* PAGE CONTENT */
+        .page-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            margin-bottom: 32px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* AD BANNER */
+        .history-ad {
+            background: linear-gradient(135deg, rgba(16, 185, 129, .18), rgba(6, 182, 212, .15));
+            border: 1px solid rgba(16, 185, 129, .3);
+            border-radius: var(--radius);
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .history-ad .ad-lbl {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: rgba(0, 0, 0, .4);
+            color: rgba(255, 255, 255, .5);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .history-ad h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .history-ad p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .ad-pill {
+            background: rgba(255, 255, 255, .07);
+            border: 1px dashed rgba(255, 255, 255, .2);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #6ee7b7;
+            letter-spacing: 1.5px;
+        }
+
+        /* HISTORY BOX */
+        .history-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .history-box-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-box-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        /* ORDER ITEM */
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            gap: 16px;
+            transition: background .2s;
+            flex-wrap: wrap;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item:hover {
+            background: rgba(255, 255, 255, .02);
+        }
+
+        .order-details {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .order-details strong {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .order-meta {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .order-price {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--accent2);
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, .15);
+            border: 1px solid rgba(16, 185, 129, .3);
+            color: #6ee7b7;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: none;
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all .3s;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+
+        .order-btn:hover {
+            box-shadow: 0 4px 14px rgba(124, 58, 237, .5);
+            transform: translateY(-1px);
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-state .icon {
+            font-size: 64px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .btn-shop {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all .3s;
+        }
+
+        .btn-shop:hover {
+            box-shadow: 0 8px 24px rgba(124, 58, 237, .5);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            padding: 24px 48px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 12px 20px;
+            }
+
+            .page-wrap {
+                padding: 24px 16px;
+            }
+
+            .order-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-strip">🔥 FLASH SALE — Up to 70% OFF | Free Shipping above ₹499</div>
+
+    <header>
+        <div class="logo">🛍️ ShopEasy</div>
+        <div class="header-right">
+            <a href="Home.html" class="back-btn">← Continue Shopping</a>
+            <a href="Cart.html" class="cart-btn">🛒 Cart</a>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+
+        <div class="page-title">
+            <h1>📦 Order History</h1>
+            <p>All your previous orders and purchases</p>
+        </div>
+
+        <!-- Ad Banner -->
+        <div class="history-ad">
+            <div class="ad-lbl">AD</div>
+            <div>
+                <h4>🛒 Shop Again & Save!</h4>
+                <p>Use code below on your next order for an extra 10% off.</p>
+            </div>
+            <div class="ad-pill">REPEAT10</div>
+        </div>
+
+        <!-- History Box -->
+        <div class="history-box">
+            <div class="history-box-header">
+                <h2>Your Orders</h2>
+            </div>
+            <div id="orderList"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 ShopEasy | Premium E-Commerce Platform</p>
+    </footer>
+
+    <script>
+        function redirectToDetail(productId) {
+            window.location.href = `ProductDetail.html?id=${productId}`;
+        }
+
+        function fmt(n) { return Number(n).toLocaleString('en-IN'); }
+
+        async function loadOrders() {
+            const el = document.getElementById('orderList');
+            try {
+                const orders = JSON.parse(localStorage.getItem('ordersData') || '[]');
+                if (!orders.length) {
+                    el.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🛍️</div>
+            <h3>No orders yet</h3>
+            <p>You haven't placed any orders. Start shopping!</p>
+            <a href="Home.html" class="btn-shop">Shop Now →</a>
+          </div>`;
+                    return;
+                }
+                el.innerHTML = orders.map(order => `
+        <div class="order-item">
+          <div class="order-details">
+            <strong>${order.productName || 'Unknown Product'} <span class="status-pill">✅ Delivered</span></strong>
+            <div class="order-meta">
+              Price: ₹${fmt(order.productPrice || 0)} &nbsp;·&nbsp;
+              Qty: ${order.quantity || 1} &nbsp;·&nbsp;
+              Total: ₹${fmt((order.productPrice || 0) * (order.quantity || 1))}<br>
+              Ordered: ${new Date(order.createdAt).toLocaleString()}
+            </div>
+          </div>
+          <div class="order-price">₹${fmt((order.productPrice || 0) * (order.quantity || 1))}</div>
+          <button class="order-btn" onclick="redirectToDetail(${order.productId})">View Details</button>
+        </div>
+      `).join('');
+            } catch (err) {
+                el.innerHTML = `
+        <div class="empty-state">
+          <div class="icon">⚠️</div>
+          <h3>Could not load orders</h3>
+          <p>An error occurred retrieving your history.</p>
+          <a href="Home.html" class="btn-shop">Back to Shop</a>
+        </div>`;
+            }
+        }
+        loadOrders();
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>

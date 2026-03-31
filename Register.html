@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - ShopEasy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 500px;
+      padding: 40px;
+      margin: 20px;
+      position: relative;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand-logo {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .auth-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+    }
+    .auth-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .input-wrapper i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+    .input-wrapper input {
+      width: 100%;
+      padding-left: 50px;
+    }
+    .terms-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 20px 0;
+    }
+    .terms-box a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+    }
+    .status-msg {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .auth-footer a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    /* Animation */
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nebula-bg"></div>
+  <div class="floating-circle" style="width: 500px; height: 500px; background: rgba(6, 182, 212, 0.1); top: -200px; right: -100px;"></div>
+  <div class="floating-circle" style="width: 300px; height: 300px; background: rgba(124, 58, 237, 0.08); bottom: -100px; left: -50px; animation-delay: -7s;"></div>
+
+  <div class="auth-container glass-card fade-in">
+    <div class="auth-header">
+      <div class="brand-logo">🛍️ ShopEasy</div>
+      <h1>Create Account</h1>
+      <p>Join the future of premium shopping</p>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrapper">
+          <i class="bi bi-person"></i>
+          <input type="text" id="name" class="input-glass" placeholder="John Doe">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrapper">
+          <i class="bi bi-envelope"></i>
+          <input type="email" id="email" class="input-glass" placeholder="name@example.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <i class="bi bi-lock"></i>
+          <input type="password" id="password" class="input-glass" placeholder="Create a strong password">
+        </div>
+      </div>
+    </div>
+
+    <div class="terms-box">
+      By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+    </div>
+
+    <button class="btn-premium" style="width: 100%;" onclick="register()">Create Account →</button>
+    
+    <div id="status" class="status-msg"></div>
+
+    <div class="auth-footer">
+      Already have an account? <a href="index.html">Sign In →</a>
+    </div>
+  </div>
+
+  <script>
+    async function register() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const statusDiv = document.getElementById("status");
+
+      if(!name || !email || !password) { 
+        statusDiv.innerHTML = '<span style="color:#ef4444">⚠️ Please fill all fields!</span>';
+        return; 
+      }
+
+      const btn = document.querySelector('.btn-premium');
+      btn.innerText = "Processing...";
+      btn.disabled = true;
+      statusDiv.innerHTML = '';
+
+      try {
+        const res = await fetch("http://localhost:5000/api/users/register", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({name,email,password})
+        });
+        const data = await res.json();
+        
+        if (data.message.toLowerCase().includes('success') || res.status === 201 || res.status === 200) {
+            statusDiv.innerHTML = '<span style="color:#10b981">✅ Account created successfully!</span>';
+            setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+        } else {
+            statusDiv.innerHTML = `<span style="color:#ef4444">❌ ${data.message}</span>`;
+            btn.innerText = "Create Account →";
+            btn.disabled = false;
+        }
+      } catch(e) { 
+        statusDiv.innerHTML = '<span style="color:#ef4444">❌ Backend not reachable!</span>';
+        btn.innerText = "Create Account →";
+        btn.disabled = false;
+      }
+    }
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - ShopEasy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .cart-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid white;
+      padding: 8px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      color: white;
+      font-weight: 700;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .cart-btn:hover {
+      background: white;
+      color: #667eea;
+      transform: scale(1.05);
+    }
+
+    /* Back Button */
+    .back-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 30px 40px 20px 40px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Product Detail Container */
+    .product-detail-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px 40px 40px;
+    }
+
+    .product-detail-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .product-image-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-image {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .main-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .main-image .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #ff4757;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .product-info-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .category {
+      color: #667eea;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-info-section h1 {
+      font-size: 36px;
+      color: #0f172a;
+      line-height: 1.2;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stars {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    .reviews {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f9f0ff 100%);
+      border-radius: 12px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0b5bff;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #9ca3af;
+      font-size: 16px;
+    }
+
+    .discount {
+      background: #22c55e;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .description {
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 20px 0;
+    }
+
+    .description h3 {
+      font-size: 18px;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .description p {
+      color: #6b7280;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .features {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .features h3 {
+      font-size: 16px;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features li {
+      color: #4b5563;
+      margin: 8px 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .quantity-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .quantity-section label {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 15px;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .quantity-control button {
+      background: #f3f4f6;
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .quantity-control button:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .quantity-control input {
+      border: none;
+      width: 60px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 8px;
+    }
+
+    .quantity-control input:focus {
+      outline: none;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .btn-add-cart,
+    .btn-buy-now {
+      flex: 1;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .btn-add-cart {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-add-cart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-buy-now {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-buy-now:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.4);
+    }
+
+    .delivery-info {
+      background: #f0fdf4;
+      border-left: 4px solid #22c55e;
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .delivery-info p {
+      color: #166534;
+      margin: 8px 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .reviews-section {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+    }
+
+    .reviews-section h3 {
+      font-size: 24px;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .review-sample {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+
+    .review-sample p {
+      margin: 8px 0;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .review-sample p:first-child {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 40px;
+      margin-top: 80px;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .product-detail-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 20px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .back-button {
+        margin: 20px;
+      }
+
+      .product-detail-container {
+        padding: 0 20px 20px 20px;
+      }
+
+      .product-detail-content {
+        padding: 20px;
+      }
+
+      .product-info-section h1 {
+        font-size: 28px;
+      }
+
+      .price {
+        font-size: 28px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .main-image {
+        max-width: 100%;
+      }
+
+      .reviews-section {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .back-button {
+        width: calc(100% - 40px);
+        margin: 20px 20px 20px 20px;
+      }
+
+      .product-detail-container {
+        padding: 0 16px 16px 16px;
+      }
+
+      .product-detail-content {
+        padding: 16px;
+      }
+
+      .price-section {
+        flex-wrap: wrap;
+      }
+
+      .action-buttons {
+        gap: 12px;
+      }
+
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: -350px;
+        width: 350px;
+        height: 100%;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+        padding: 20px;
+        z-index: 9999;
+      }
+
+      .cart-panel.active {
+        right: 0;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo" onclick="window.location.href='Home.html'">🛍️ ShopEasy</div>
+    <nav>
+      <a href="Home.html">Home</a>
+      <a href="Home.html#products">Products</a>
+      <a href="Home.html#categories">Categories</a>
+      <a href="contactus.html">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+
+  </header>
+
+  <button class="back-button" onclick="goBackToCategory()">
+    ← Back to Category
+  </button>
+
+
+  <div class="product-detail-container">
+    <div class="product-detail-content">
+      <div class="product-image-section">
+        <div class="main-image">
+          <img id="productImage" src="" alt="Product">
+          <span id="badgeElement" class="badge" style="display: none;"></span>
+        </div>
+      </div>
+
+      <div class="product-info-section">
+        <span class="category" id="productCategory"></span>
+        <h1 id="productName"></h1>
+
+        <div class="rating">
+          <span class="stars" id="productRating">⭐ 4.5</span>
+          <span class="reviews" id="productReviews">(128 reviews)</span>
+        </div>
+
+        <div class="price-section">
+          <span class="price" id="productPrice">₹1999</span>
+          <span class="original-price" id="originalPrice">₹2499</span>
+          <span class="discount">20% OFF</span>
+        </div>
+
+        <div class="description">
+          <h3>About this product</h3>
+          <p id="productDescription">Loading product details...</p>
+        </div>
+
+        <div class="features">
+          <h3>Key Features</h3>
+          <ul id="featuresList">
+            <li>✓ Premium Quality</li>
+            <li>✓ Fast Shipping</li>
+            <li>✓ Easy Returns</li>
+            <li>✓ 1-Year Warranty</li>
+            <li>✓ Secure Payment</li>
+            <li>✓ Customer Support</li>
+          </ul>
+        </div>
+
+        <div class="quantity-section">
+          <label>Quantity:</label>
+          <div class="quantity-control">
+            <button onclick="decreaseQuantity()">−</button>
+            <input type="number" id="quantity" value="1" min="1">
+            <button onclick="increaseQuantity()">+</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-add-cart" onclick="addToCart()">🛒 Add to Cart</button>
+          <button class="btn-buy-now" onclick="buyNow()">💳 Buy Now</button>
+        </div>
+
+        <div class="delivery-info">
+          <p>🚚 Free shipping on orders above ₹500</p>
+          <p>📦 Delivery within 3-5 business days</p>
+          <p>🔄 30-day return policy</p>
+        </div>
+      </div>
+    </div>
+    <!-- Cart Sidebar -->
+    <div id="cartPanel" class="cart-panel">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <span onclick="closeCart()">✖</span>
+      </div>
+
+      <div id="cartItems"></div>
+    </div>
+
+
+    <div class="reviews-section">
+      <h3>Customer Reviews</h3>
+      <div class="review-sample">
+        <p><strong>Great Quality! ⭐⭐⭐⭐⭐</strong></p>
+        <p>"Excellent product, exceeded my expectations and arrived on time!"</p>
+      </div>
+      <div class="review-sample" style="margin-top: 16px;">
+        <p><strong>Highly Recommended! ⭐⭐⭐⭐⭐</strong></p>
+        <p>"Amazing quality and great customer service. Will definitely buy again!"</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 ShopEasy | Premium E-Commerce Platform</p>
+    <p>Fast Shipping | Secure Payment | Easy Returns</p>
+  </footer>
+
+  <script>
+
+    const products = [
+      { id: 1, name: "Smart Watch", price: 8999, category: "Electronics", desc: "Fitness tracking smartwatch with health monitor", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80", badge: "Hot" },
+      { id: 2, name: "Wireless Headphones", price: 1499, category: "Electronics", desc: "Deep bass wireless headphones with noise cancel", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80", badge: "Sale" },
+      { id: 3, name: "Gaming Keyboard", price: 3499, category: "Electronics", desc: "RGB mechanical keyboard for pro gaming", img: "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2022/04/rgb-lit-gaming-mechanical-keyboard.jpg?w=1200&h=675&fit=crop", badge: "" },
+      { id: 4, name: "Gaming Mouse", price: 1799, category: "Electronics", desc: "High DPI gaming mouse with precision sensor", img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&q=80", badge: "Hot" },
+      { id: 5, name: "Laptop 15 inch", price: 49999, category: "Electronics", desc: "Powerful laptop for work and gaming tasks", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80", badge: "Hot" },
+      { id: 6, name: "Bluetooth Speaker", price: 599, category: "Electronics", desc: "Portable wireless speaker with rich sound", img: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&q=80", badge: "" },
+      { id: 7, name: "Tablet", price: 12999, category: "Electronics", desc: "Android tablet for work and entertainment", img: "https://www.trustedreviews.com/wp-content/uploads/sites/7/2025/06/Best-Android-Tablet-2025-820x461.jpg", badge: "" },
+      { id: 8, name: "Power Bank", price: 1299, category: "Electronics", desc: "10000mAh fast-charging power bank", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600&q=80", badge: "" },
+      { id: 9, name: "Running Shoes", price: 2499, category: "Fashion", desc: "Lightweight sports running shoes", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", badge: "" },
+      { id: 10, name: "T-Shirt", price: 499, category: "Fashion", desc: "Premium cotton casual t-shirt", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80", badge: "" },
+      { id: 11, name: "Hoodie", price: 1399, category: "Fashion", desc: "Cozy winter hoodie for casual wear", img: "https://myfinch.in/cdn/shop/files/0A0A0157.jpg?v=1738213741&width=1946", badge: "" },
+      { id: 12, name: "Jeans", price: 1499, category: "Fashion", desc: "Slim fit premium denim jeans", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80", badge: "" },
+      { id: 13, name: "Handbag", price: 1799, category: "Fashion", desc: "Designer ladies handbag", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80", badge: "" },
+      { id: 14, name: "Sunglasses", price: 699, category: "Fashion", desc: "UV protection polarized sunglasses", img: "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80", badge: "" },
+      { id: 15, name: "Coffee Maker", price: 2999, category: "Home", desc: "Brew barista-quality coffee at home", img: "https://media.tatacroma.com/Croma%20Assets/Small%20Appliances/Coffee%20Tea%20Makers/Images/263339_0_aftjwp.png" },
+      { id: 16, name: "Desk Lamp", price: 899, category: "Home", desc: "Adjustable LED desk lamp with dimmer", img: "https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&q=80" },
+      { id: 17, name: "Wall Clock", price: 699, category: "Home", desc: "Modern minimalist wall clock", img: "https://www.creatorhandicrafts.com/cdn/shop/files/Metal_11_a.webp?v=1734462343" },
+      { id: 18, name: "Bedsheet Set", price: 1199, category: "Home", desc: "100% premium cotton bedsheet set", img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=80" },
+      { id: 19, name: "Mixer Grinder", price: 3299, category: "Home", desc: "Heavy-duty mixer grinder with power motor", img: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=600&q=80" },
+      { id: 20, name: "Cookware Set", price: 3499, category: "Home", desc: "Non-stick premium cookware set", img: "https://m.media-amazon.com/images/I/71oZ1-QYomL.jpg" },
+      { id: 21, name: "Office Chair", price: 6999, category: "Furniture", desc: "Ergonomic office chair with lumbar support", img: "https://vergo.online/cdn/shop/files/swift-premium-executive-chair-look-brown_d9caecf6-19ee-4151-9fc5-e181263a78bc.webp?v=1744467128&width=1421" },
+      { id: 22, name: "Sofa Chair", price: 8999, category: "Furniture", desc: "Luxury comfort sofa chair", img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" },
+      { id: 23, name: "Wooden Table", price: 4999, category: "Furniture", desc: "Solid wood dining table", img: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600&q=80" },
+      { id: 24, name: "Bookshelf", price: 3999, category: "Furniture", desc: "Multi-tier wooden bookshelf", img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" },
+      { id: 25, name: "Wallet", price: 899, category: "Accessories", desc: "Genuine leather slim wallet", img: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=600&q=80" },
+      { id: 26, name: "Phone Cover", price: 199, category: "Accessories", desc: "Shockproof mobile phone case", img: "https://5.imimg.com/data5/ANDROID/Default/2022/7/IX/YG/BG/40932235/product-jpeg.jpg" },
+      { id: 27, name: "Watch Strap", price: 299, category: "Accessories", desc: "Replacement watch strap band", img: "https://valentestore.in/cdn/shop/products/H22a5ee4111b843af8f83a01f6b3dc10am.jpg_960x960_4d945c95-89e0-4d2d-86cf-5e98389c6c3d.png?v=1684401407" },
+      { id: 28, name: "Cap", price: 399, category: "Accessories", desc: "Trendy stylish cap", img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" },
+      { id: 29, name: "Snapcase 3", price: 299, category: "Accessories", desc: "Portronics universal phone case", img: "https://techki.in/wp-content/uploads/2025/02/Portronics-Snapcase-3.jpg" },
+      { id: 30, name: "Toy Car", price: 399, category: "Kids", desc: "Remote control fun toy car", img: "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=600&q=80" },
+      { id: 31, name: "Soft Teddy", price: 499, category: "Kids", desc: "Super soft cuddly teddy bear", img: "https://images.unsplash.com/photo-1563906267088-b029e7101114?w=600&q=80" },
+      { id: 32, name: "Kids Backpack", price: 699, category: "Kids", desc: "Colorful school backpack for kids", img: "https://babymoon.co.in/cdn/shop/files/u1.jpg?v=1741759269" },
+      { id: 33, name: "Building Blocks", price: 799, category: "Kids", desc: "Educational building blocks for learning", img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&q=80" },
+      { id: 34, name: "Snake and Ladder", price: 799, category: "Kids", desc: "Classic board game for family fun", img: "https://img.joomcdn.net/9dea1539bfa4f4c7086751e5997edd0fa63c5fc1_original.jpeg" },
+      { id: 35, name: "Story Book", price: 199, category: "Books", desc: "Collection of inspiring best stories", img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80" },
+      { id: 36, name: "Notebook Set", price: 299, category: "Books", desc: "Premium writing notebook set", img: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80" },
+      { id: 37, name: "Motivation Book", price: 249, category: "Books", desc: "Self-help guide to transform your life", img: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=80" },
+      { id: 38, name: "The Monk Who Sold His Ferrari", price: 249, category: "Books", desc: "Bestselling spiritual journey novel", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJTjV6D6ce3XOxtZKSgakWeCC1J4VSZN-OBg&s" },
+      { id: 39, name: "7 Habits of Effective People", price: 299, category: "Books", desc: "Life-changing habits for success", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIVm7dWlqtPVlAD--hrpraI2VT-aB0CbHUoA&s" },
+      { id: 40, name: "Dumbbells", price: 1299, category: "Sports", desc: "Adjustable gym dumbbells set", img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" },
+      { id: 41, name: "Yoga Mat", price: 799, category: "Sports", desc: "Non-slip premium exercise yoga mat", img: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=600&q=80" },
+      { id: 42, name: "Football", price: 599, category: "Sports", desc: "Durable outdoor football", img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" },
+      { id: 43, name: "Cricket Kit", price: 1299, category: "Sports", desc: "Complete junior cricket kit", img: "https://rukminim2.flixcart.com/image/480/640/xif0q/kit/3/b/t/mrf-grand-edition-vk-18-junior-cricket-set-of-5-vk18-5no-10-hf-original-imah96x8agpfjv6n.jpeg?q=90" },
+      { id: 44, name: "Volleyball", price: 599, category: "Sports", desc: "Standard outdoor volleyball", img: "https://5.imimg.com/data5/SELLER/Default/2025/6/519870676/YG/SX/TB/105020/volleyball-ball-500x500.jpg" },
+      { id: 45, name: "Face Cream", price: 299, category: "Beauty", desc: "Advanced skin care moisturizing cream", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" },
+      { id: 46, name: "Perfume", price: 899, category: "Beauty", desc: "Long-lasting luxury fragrance", img: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&q=80" },
+      { id: 47, name: "Garnier Face Wash", price: 150, category: "Beauty", desc: "Daily oil-clear face wash for men", img: "https://m.media-amazon.com/images/I/615gCt+GzCL._AC_UL480_FMwebp_QL65_.jpg" },
+      { id: 48, name: "Lipstick", price: 599, category: "Beauty", desc: "Long-wear creamy lipstick", img: "https://images-static.nykaa.com/media/catalog/product/b/5/b560771773602685448_2.png?tr=w-500" },
+      { id: 49, name: "Red Bean Face Mask", price: 1499, category: "Beauty", desc: "Korean pore-refreshing clay mask", img: "https://images-static.nykaa.com/media/catalog/product/9/d/9d71313BEAAR00000017_4.jpg?tr=w-500" },
+    ];
+    let currentProduct = null;
+    let cartCount = parseInt(localStorage.getItem('cartCount')) || 0;
+
+    function getProductIdFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('id'));
+    }
+
+    function loadProduct() {
+      const productId = getProductIdFromURL();
+      currentProduct = products.find(p => p.id === productId);
+
+      if (!currentProduct) return;
+
+      document.getElementById('productName').textContent = currentProduct.name;
+      document.getElementById('productCategory').textContent = currentProduct.category;
+      document.getElementById('productImage').src = currentProduct.img;
+      document.getElementById('productPrice').textContent = `₹${currentProduct.price}`;
+      document.getElementById('originalPrice').textContent = `₹${Math.round(currentProduct.price * 1.2)}`;
+
+      // ✅ FIXED (use desc instead of fullDesc)
+      document.getElementById('productDescription').textContent = currentProduct.desc || "";
+
+      // ✅ prevent crash
+      document.getElementById('productRating').textContent = "⭐ 4.5";
+      document.getElementById('productReviews').textContent = "(120 reviews)";
+
+      document.getElementById('cartCount').textContent = cartCount;
+
+      if (currentProduct.badge) {
+        const badgeElement = document.getElementById('badgeElement');
+        badgeElement.textContent = currentProduct.badge;
+        badgeElement.style.display = 'block';
+      }
+    }
+
+    function increaseQuantity() {
+      const quantityInput = document.getElementById('quantity');
+      quantityInput.value = parseInt(quantityInput.value) + 1;
+    }
+
+    function decreaseQuantity() {
+      const quantityInput = document.getElementById('quantity');
+      if (parseInt(quantityInput.value) > 1) {
+        quantityInput.value = parseInt(quantityInput.value) - 1;
+      }
+    }
+
+    function addToCart() {
+      if (!currentProduct) return;
+      const quantity = parseInt(document.getElementById('quantity').value);
+      cartCount += quantity;
+      localStorage.setItem('cartCount', cartCount);
+      document.getElementById('cartCount').textContent = cartCount;
+      alert(`✅ Added ${quantity} ${currentProduct.name}(s) to cart!\n\nTotal items in cart: ${cartCount}`);
+    }
+
+    function buyNow() {
+      if (!currentProduct) return;
+      // Get selected quantity
+      const quantity = parseInt(document.getElementById('quantity').value) || 1;
+      // Store product info and quantity for order form
+      localStorage.setItem('orderProductId', currentProduct.id);
+      localStorage.setItem('orderProductName', currentProduct.name);
+      localStorage.setItem('orderProductPrice', currentProduct.price);
+      localStorage.setItem('orderProductQuantity', quantity);
+      window.location.href = 'OrderForm.html';
+    }
+    function goBackToCategory() {
+      if (!currentProduct) {
+        window.location.href = "Home.html";
+        return;
+      }
+
+      const category = currentProduct.category;
+
+      // send back to that category section
+      window.location.href = `Home.html#${category}`;
+    }
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("active");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("active");
+    }
+
+
+
+    loadProduct();
+  </script>
+
+  <script src="chatbot.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - ShopEasy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a28;
+      --card: #16161f; --border: rgba(255,255,255,0.07);
+      --accent: #7c3aed; --accent2: #a855f7;
+      --pink: #ec4899; --green: #10b981;
+      --text: #f1f5f9; --muted: #94a3b8; --radius: 14px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+    /* TOP STRIP */
+    .top-strip { background:linear-gradient(90deg,#7c3aed,#ec4899); text-align:center; padding:9px; font-size:13px; font-weight:700; color:#fff; }
+
+    /* HEADER */
+    header { background:rgba(10,10,15,.95); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:14px 48px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+    .logo { font-size:24px; font-weight:900; background:linear-gradient(135deg,#7c3aed,#ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .back-btn { background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:9px 20px; border-radius:30px; cursor:pointer; font-size:13px; font-weight:600; text-decoration:none; transition:all .3s; }
+    .back-btn:hover { border-color:var(--accent2); color:var(--accent2); }
+
+    /* LAYOUT */
+    .page-wrap { max-width:1100px; margin:0 auto; padding:40px 24px; display:grid; grid-template-columns:1fr 340px; gap:28px; align-items:start; }
+    @media(max-width:800px){ .page-wrap { grid-template-columns:1fr; } }
+
+    /* CART BOX */
+    .cart-box { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .cart-box-header { padding:22px 28px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+    .cart-box-header h1 { font-size:22px; font-weight:800; }
+    .cart-count-badge { background:linear-gradient(135deg,var(--accent),var(--pink)); color:#fff; font-size:12px; font-weight:800; padding:4px 12px; border-radius:20px; }
+    .cart-items { padding:12px 0; }
+    .item { display:flex; gap:16px; align-items:center; padding:16px 28px; border-bottom:1px solid var(--border); transition:background .2s; }
+    .item:last-child { border-bottom:none; }
+    .item:hover { background:rgba(255,255,255,.02); }
+    .item img { width:80px; height:80px; object-fit:cover; border-radius:10px; background:var(--bg3); flex-shrink:0; }
+    .item-meta { flex:1; }
+    .item-meta h4 { font-size:15px; font-weight:700; color:#fff; margin-bottom:5px; }
+    .item-price { font-size:14px; color:var(--muted); }
+    .item-price strong { color:var(--accent2); }
+    .qty-badge { background:var(--bg3); border:1px solid var(--border); color:var(--text); font-size:13px; font-weight:700; padding:6px 16px; border-radius:8px; }
+    .btn-remove { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.25); color:#f87171; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; transition:all .3s; font-family:'Inter',sans-serif; }
+    .btn-remove:hover { background:rgba(239,68,68,.25); }
+    .btn-buy-now { background:linear-gradient(135deg,#059669,#10b981); border:none; color:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; margin-left:6px; transition:all .3s; font-family:'Inter',sans-serif; }
+    .btn-buy-now:hover { box-shadow:0 4px 12px rgba(16,185,129,.4); }
+    .empty-cart { text-align:center; padding:60px 20px; }
+    .empty-cart .icon { font-size:60px; margin-bottom:16px; }
+    .empty-cart p { font-size:16px; color:var(--muted); margin-bottom:20px; }
+    .btn-shop { display:inline-block; background:linear-gradient(135deg,var(--accent),var(--pink)); color:#fff; padding:12px 28px; border-radius:10px; text-decoration:none; font-weight:700; font-size:14px; transition:all .3s; }
+    .btn-shop:hover { box-shadow:0 8px 24px rgba(124,58,237,.5); transform:translateY(-2px); }
+
+    /* SIDEBAR */
+    .sidebar { display:flex; flex-direction:column; gap:20px; }
+
+    /* TOTAL BOX */
+    .total-box { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; }
+    .total-box h3 { font-size:16px; font-weight:800; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    .total-row { display:flex; justify-content:space-between; font-size:14px; color:var(--muted); margin-bottom:12px; }
+    .total-row strong { color:#fff; font-size:15px; }
+    .total-divider { border:none; border-top:1px solid var(--border); margin:14px 0; }
+    .grand-total { display:flex; justify-content:space-between; font-size:18px; font-weight:900; color:#fff; margin-bottom:20px; }
+    .grand-total span { color:var(--accent2); }
+    .btn-checkout { width:100%; padding:14px; border:none; background:linear-gradient(135deg,var(--accent),var(--pink)); color:#fff; border-radius:10px; cursor:pointer; font-weight:800; font-size:16px; transition:all .3s; font-family:'Inter',sans-serif; box-shadow:0 6px 20px rgba(124,58,237,.4); }
+    .btn-checkout:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(124,58,237,.6); }
+    .security-note { text-align:center; font-size:12px; color:var(--muted); margin-top:12px; }
+
+    /* AD CARD */
+    .ad-box { background:linear-gradient(135deg,#1e1b4b,#312e81); border:1px solid rgba(99,102,241,.3); border-radius:var(--radius); padding:24px; text-align:center; position:relative; }
+    .ad-label { position:absolute; top:12px; right:14px; background:rgba(0,0,0,.4); color:rgba(255,255,255,.5); font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px; }
+    .ad-box .icon { font-size:42px; margin-bottom:12px; }
+    .ad-box h4 { font-size:16px; font-weight:800; color:#fff; margin-bottom:8px; }
+    .ad-box p { font-size:13px; color:rgba(255,255,255,.6); margin-bottom:16px; }
+    .ad-code { background:rgba(255,255,255,.1); border:1px dashed rgba(255,255,255,.25); padding:9px 18px; border-radius:8px; font-size:15px; font-weight:800; color:#a5b4fc; letter-spacing:1.5px; display:inline-block; }
+
+    /* PROMO BAR */
+    .promo-bar { background:linear-gradient(90deg,#134e4a,#0f766e); border-radius:var(--radius); padding:20px 24px; display:flex; align-items:center; gap:14px; }
+    .promo-bar span { font-size:28px; }
+    .promo-bar-text h4 { font-size:15px; font-weight:800; color:#fff; }
+    .promo-bar-text p { font-size:12px; color:rgba(255,255,255,.65); }
+  </style>
+</head>
+<body>
+
+<div class="top-strip">🔥 FLASH SALE — Up to 70% OFF | Free Shipping above ₹499</div>
+
+<header>
+  <a href="Home.html" class="logo">🛍️ ShopEasy</a>
+  <a href="Home.html" class="back-btn">← Continue Shopping</a>
+</header>
+
+<div class="page-wrap">
+  <!-- Cart Items -->
+  <div class="cart-box">
+    <div class="cart-box-header">
+      <h1>Your Cart</h1>
+      <span class="cart-count-badge" id="cartBadge">0 items</span>
+    </div>
+    <div class="cart-items" id="items"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <!-- Order Summary -->
+    <div class="total-box">
+      <h3>🧾 Order Summary</h3>
+      <div class="total-row"><span>Subtotal</span><strong>₹<span id="subtotal">0</span></strong></div>
+      <div class="total-row"><span>Delivery</span><strong style="color:#10b981">FREE</strong></div>
+      <div class="total-row"><span>Discount</span><strong style="color:#f59e0b">- ₹0</strong></div>
+      <hr class="total-divider">
+      <div class="grand-total"><span>Total</span><span>₹<span id="total">0</span></span></div>
+      <button class="btn-checkout" onclick="window.location.href='OrderForm.html'">Proceed to Checkout →</button>
+      <p class="security-note">🔒 Secure, encrypted checkout</p>
+    </div>
+
+    <!-- Ad Box -->
+    <div class="ad-box">
+      <div class="ad-label">AD</div>
+      <div class="icon">⚡</div>
+      <h4>Save More with TECH40</h4>
+      <p>Extra 40% off on electronics. Limited time deal!</p>
+      <div class="ad-code">TECH40</div>
+    </div>
+
+    <!-- Promo bar -->
+    <div class="promo-bar">
+      <span>🎁</span>
+      <div class="promo-bar-text">
+        <h4>Use code WELCOME20</h4>
+        <p>Get 20% off on your first order</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fmt(n){ return Number(n).toLocaleString('en-IN'); }
+  let cart = JSON.parse(localStorage.getItem('cartItems')||'[]');
+
+  function render(){
+    const c = document.getElementById('items');
+    document.getElementById('cartBadge').textContent = cart.reduce((s,it)=>s+(it.qty||1),0)+' items';
+    if(!cart.length){
+      c.innerHTML=`<div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty</p><a href="Home.html" class="btn-shop">Start Shopping →</a></div>`;
+      document.getElementById('subtotal').textContent='0';
+      document.getElementById('total').textContent='0';
+      return;
+    }
+    let total=0;
+    c.innerHTML='';
+    cart.forEach((it,idx)=>{
+      total+=it.price*(it.qty||1);
+      const el=document.createElement('div');
+      el.className='item';
+      el.innerHTML=`
+        <img src="${it.img}" alt="${it.name}">
+        <div class="item-meta">
+          <h4>${it.name}</h4>
+          <div class="item-price">₹${fmt(it.price)} × ${it.qty||1} = <strong>₹${fmt(it.price*(it.qty||1))}</strong></div>
+        </div>
+        <span class="qty-badge">Qty: ${it.qty||1}</span>
+        <button class="btn-remove" data-idx="${idx}">Remove</button>
+        <button class="btn-buy-now" data-id="${it.id}">Buy Now</button>
+      `;
+      c.appendChild(el);
+    });
+    document.getElementById('subtotal').textContent=fmt(total);
+    document.getElementById('total').textContent=fmt(total);
+    document.querySelectorAll('.btn-remove').forEach(btn=>btn.addEventListener('click',e=>{
+      cart.splice(Number(e.currentTarget.dataset.idx),1);
+      localStorage.setItem('cartItems',JSON.stringify(cart));
+      localStorage.setItem('cartCount',cart.reduce((s,it)=>s+(it.qty||1),0));
+      render();
+    }));
+    document.querySelectorAll('.btn-buy-now').forEach(btn=>btn.addEventListener('click',e=>{
+      localStorage.setItem('orderProductId',btn.dataset.id);
+      window.location.href='OrderForm.html';
+    }));
+  }
+  render();
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
